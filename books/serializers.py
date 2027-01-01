@@ -12,7 +12,7 @@ class BookSerializer(serializers.ModelSerializer):
       raise serializers.ValidationError("Price must be greater than 0")
     return value
 
-  def validate_publish_year(self, value):
+  def validate_published_year(self, value):
     if value > date.today().year:
      raise serializers.ValidationError("Published year cannot be in future")
     return value

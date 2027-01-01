@@ -3,7 +3,7 @@ from rest_framework.response import Response
 from rest_framework import status
 from django.shortcuts import get_object_or_404
 from django.db.models import Sum
-from datetime import date
+
 
 from .models import Book
 from .serializers import BookSerializer
@@ -15,8 +15,12 @@ def book_list (request):
     search = request.query_params.get("search")
     if search:
       books = books.filter(title__icontains=search)
+    available = request.query_params.get("available")
+    if available == "true":
+     books = books.filter(is_available=True)
     serializer = BookSerializer(books, many=True)
     return Response(serializer.data)
+  
 
   serializer = BookSerializer(data=request.data)
   if serializer.is_valid():
@@ -32,6 +36,7 @@ def book_detail(request, pk):
   if request.method == "GET":
     serializer = BookSerializer(book)
     return Response(serializer.data)
+  
 
   if request.method == "DELETE":
     book.delete()
